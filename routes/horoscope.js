@@ -1,4 +1,6 @@
 const { buildClientChartCalculations } = require('../services/clientChartCalculationsService');
+const { buildInduLagna } = require('../services/induLagnaService');
+const { buildPushkaraNavamsa } = require('../services/pushkaraNavamsaService');
 const { buildPlanetaryStates } = require('../services/clientPlanetaryStatesService');
 const express = require("express");
 
@@ -443,6 +445,10 @@ router.post("/generate", async (req, res) => {
     clientTempleReferences.mandiHouseTemple = mandiDosha.templeReference;
     clientTempleReferences.selection.mandiHouseNo = mandiDosha.house;
 
+    // Client-requested birth-chart results: additive; reuse frozen Lagna/planetary positions.
+    const induLagna = buildInduLagna({ lagna, planets, language });
+    const pushkaraNavamsa = buildPushkaraNavamsa({ planets, language });
+
     const clientChartCalculations = buildClientChartCalculations({
       lagna, planets, horoscopeDetails, language,
     });
@@ -458,6 +464,8 @@ router.post("/generate", async (req, res) => {
         gocharam: buildClientGocharamDasha({birthDate:birthDateTime.jsDate,currentGocharam,language}),
       },
       clientChartCalculations,
+      induLagna,
+      pushkaraNavamsa,
       clientTempleReferences,
       clientNavanayaka,
       clientAmirthuBhaga,
