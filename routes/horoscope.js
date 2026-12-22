@@ -33,6 +33,7 @@ const { buildMandiDosha } = require("../services/mandiDoshaService");
 const { buildPanchaPakshiAnalysis } = require("../services/panchaPakshiService");
 const { buildD1D60Analysis } = require("../services/d1D60AnalysisService");
 const { buildCurrentGocharam } = require("../services/gocharamService");
+const { buildGocharamRajayogam } = require("../services/gocharamRajayogamService");
 const { buildClientGocharamDasha } = require("../services/clientGocharamDashaService");
 const { buildMoleScarAnalysis } = require("../services/moleScarAnalysisService");
 const { buildAshtakavarga } = require("../services/ashtakavargaService");
@@ -391,6 +392,9 @@ router.post("/generate", async (req, res) => {
       language,
       place: String(place).trim(),
     });
+
+    // Transit-specific Rajayogam Alippavai, isolated from natal RajaYoga.
+    currentGocharam.rajayogam = buildGocharamRajayogam({ currentGocharam, language });
 
     // Client Mole / Scar rule analysis. Additive only.
     // Uses the already-calculated natal Lagna, planets and aspect context.
