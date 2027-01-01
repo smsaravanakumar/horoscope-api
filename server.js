@@ -5,6 +5,7 @@ require("dotenv").config();
 const horoscopeRoutes = require("./routes/horoscope");
 const karmaAnalysisRoutes = require("./routes/karmaAnalysis");
 const marriageAnalysisRoutes = require("./routes/marriageAnalysis");
+const marriageMatchingRoutes = require("./routes/marriageMatching");
 const marriageImageNadiRulesRoutes = require("./routes/marriageImageNadiRules");
 
 const app = express();
@@ -22,6 +23,7 @@ app.get("/", (req, res) => {
 app.use("/api/horoscope", horoscopeRoutes);
 app.use("/api/horoscope/karma-analysis", karmaAnalysisRoutes);
 app.use("/api/horoscope/marriage-analysis", marriageAnalysisRoutes);
+app.use("/api/horoscope/marriage-matching", marriageMatchingRoutes);
 app.use("/api/horoscope/marriage-nadi-image", marriageImageNadiRulesRoutes);
 
 const PORT = process.env.PORT || 3000;
